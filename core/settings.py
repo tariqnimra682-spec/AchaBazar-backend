@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'corsheaders',
     'products',
     'accounts',
+    'cart',
 ]
 
 MIDDLEWARE = [
