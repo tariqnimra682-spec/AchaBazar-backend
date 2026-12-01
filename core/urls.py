@@ -14,6 +14,7 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+from .admin_views import DashboardView, AdminOrderListView, AdminOrderStatusView
 from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
@@ -28,4 +29,8 @@ urlpatterns = [
     path('api/', include('products.urls')),
     path('api/', include('reviews.urls')),
     path('api/auth/', include('accounts.urls')),
+    path('api/admin/dashboard/', DashboardView.as_view()),
+    path('api/admin/orders/', AdminOrderListView.as_view()),
+    path('api/admin/orders/<uuid:uid>/status/', AdminOrderStatusView.as_view()),
+    
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

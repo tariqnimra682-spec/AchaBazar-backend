@@ -16,6 +16,9 @@ class Category(BaseModels):
     category_name = models.CharField(max_length=100)
     category_image = models.ImageField(upload_to='categories')
 
+    class Meta:
+        verbose_name_plural = 'Categories'
+
     def __str__(self):
         return self.category_name
 

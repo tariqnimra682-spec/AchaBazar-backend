@@ -9,6 +9,8 @@ class OrderItemInline(admin.TabularInline):
 
 @admin.register(Order)
 class OrderAdmin(admin.ModelAdmin):
-    list_display = ['uid', 'user', 'total', 'status', 'created_at']
-    list_filter = ['status']
+    list_display = ['uid', 'user', 'full_name', 'total', 'status', 'created_at']
+    list_editable = ['status']
+    list_filter = ['status', 'created_at']
+    search_fields = ['full_name', 'phone', 'user__username']
     inlines = [OrderItemInline]
